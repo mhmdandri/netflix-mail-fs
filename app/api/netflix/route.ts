@@ -58,7 +58,7 @@ export async function GET() {
       emails.push({
         subject: parsed.subject,
         from: parsed.from?.text,
-        date: parsed.date,
+        date: parsed.date ? parsed.date.toISOString() : undefined,
         text: parsed.text,
         html: typeof parsed.html === "string" ? parsed.html : false,
       });
@@ -67,8 +67,8 @@ export async function GET() {
     connection.end();
 
     emails.sort((a, b) => {
-      const dateA = a.date?.getTime() ?? 0;
-      const dateB = b.date?.getTime() ?? 0;
+      const dateA = a.date ? new Date(a.date).getTime() : 0;
+      const dateB = b.date ? new Date(b.date).getTime() : 0;
 
       return dateB - dateA;
     });

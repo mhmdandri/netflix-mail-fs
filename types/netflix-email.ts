@@ -1,7 +1,7 @@
 export interface NetflixEmail {
   subject?: string;
   from?: string;
-  date?: Date;
+  date?: string;
   text?: string;
   html?: string | false;
 }
