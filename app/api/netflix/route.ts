@@ -1,3 +1,4 @@
+import { isAuthenticated } from "@/lib/auth";
 import { NetflixEmail } from "@/types/netflix-email";
 import imaps from "imap-simple";
 import { simpleParser } from "mailparser";
@@ -26,6 +27,10 @@ const imapConfig = {
 };
 
 export async function GET() {
+  if (!(await isAuthenticated())) {
+    return Response.json({ error: "Silakan masuk dahulu." }, { status: 401 });
+  }
+
   try {
     const connection = await imaps.connect(imapConfig);
 

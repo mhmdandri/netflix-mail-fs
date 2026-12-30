@@ -1,3 +1,6 @@
+import { isAuthenticated } from "@/lib/auth";
+import PinForm from "@/app/components/pin-form";
+import { logout } from "@/app/actions";
 import { getEmails } from "@/lib/netflix";
 import EmailDashboard from "@/app/components/email-dashboard";
 import { NetflixEmail } from "@/types/netflix-email";
@@ -6,6 +9,8 @@ import Link from "next/link";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
+  if (!(await isAuthenticated())) return <PinForm />;
+
   let emails: NetflixEmail[] = [];
   let errorMessage = "";
 
@@ -31,6 +36,9 @@ export default async function Home() {
           >
             Try Again
           </Link>
+          <form action={logout}>
+            <button className="mt-4 cursor-pointer text-sm underline">Keluar</button>
+          </form>
         </div>
       </main>
     );

@@ -1,5 +1,7 @@
 "use client";
 
+import { logout } from "@/app/actions";
+
 import { NetflixEmail } from "@/types/netflix-email";
 import { Loader2, Mail, RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -32,6 +34,9 @@ export default function EmailDashboard({ emails }: EmailDashboardProps) {
             </p>
           </div>
 
+          <form action={logout} className="ml-auto mr-3">
+            <button className="cursor-pointer text-sm hover:underline">Keluar</button>
+          </form>
           <button
             onClick={handleRefresh}
             disabled={isPending}
